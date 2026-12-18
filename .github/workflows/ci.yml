@@ -1,0 +1,49 @@
+name: CI
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest (Python 3.13)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # The test suites only need numpy/scipy/sympy + pytest (checked
+      # against their imports). code/requirements.txt pins the full
+      # training stack (torch, transformers, ...), which CI does not
+      # need and would only slow down / break the run.
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy sympy pytest
+
+      - name: Run code/scripts tests
+        run: python -m pytest code/scripts/test_flash_math.py code/scripts/test_report.py
+
+      # research tests import research.*, so they run from inside code/.
+      # The two deselected test_runner.py cases exercise prepare, which
+      # needs the internal burn-lab binary that is not in this repo yet
+      # (see docs/reproduction.md); everything else must pass.
+      - name: Run code/research tests
+        working-directory: code
+        run: >-
+          python -m pytest research/test_math.py research/test_analysis.py
+          research/test_tasks.py research/test_runner.py
+          -k "not test_missing_damaged_and_rehashed
+          and not test_failed_run_is_not_resumed_as_complete"
