@@ -34,8 +34,9 @@ Validation loss vs a same-spec Transformer, same data and budget:
 
 Longer sequences favor Flash, which is the expected direction for a
 fixed-state memory, but **we have not surpassed the Transformer on real
-text**. Our pre-registered acceptance rule — real-text loss passes the
-Transformer, then the architecture is finished — has not been met. A seq 8192
+text**. Our pre-registered acceptance rule — real-text loss beats the
+Transformer's (lower is better), then the architecture is finished — has
+not been met. A seq 8192
 Transformer control has not finished, so there is no conclusion at that
 length yet.
 
@@ -49,10 +50,11 @@ Capping the write strength β only delayed the failure. The fix was an
 - 360 steps: 0 NaN warnings, val loss 4.8326
 - decayaf at seq 4096, 230 steps: val loss 5.5311, 0 warnings
 
-A same-budget Transformer long control reached val 5.3499 under a different
-budget accounting; the budgets are not directly comparable, and we do not
-claim a win from it. What the result establishes is narrower and important:
-the architecture now trains stably at long budgets.
+The matched 230-step Transformer long control reached val 5.3499, so at
+equal budget Flash still trails by ~0.10 (5.4489 vs 5.3499); the 360-step
+Flash number above is a longer run and is not a win over that control.
+What the result establishes is narrower and important: the architecture
+now trains stably at long budgets.
 
 ## Negative results
 
