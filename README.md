@@ -29,8 +29,8 @@ token 10 costs.
 
 We do **not** claim to have surpassed the Transformer on real text. At
 seq 4096 we are tied; at seq 2048 we still trail. The acceptance rule we set
-before running the bake-off — real-text loss passes the Transformer, then the
-architecture is finished — has not been met yet. Full numbers, including
+before running the bake-off — real-text loss beats the Transformer's
+(lower is better), then the architecture is finished — has not been met yet. Full numbers, including
 negative results, are in [docs/results.md](docs/results.md).
 
 ## Architecture
