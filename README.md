@@ -109,6 +109,21 @@ Step-by-step instructions, expected outputs, and the bake-off runner's
 actions (`prepare` / `run` / `audit` / `status`) are documented in
 [docs/reproduction.md](docs/reproduction.md).
 
+### Tests
+
+The standalone test suites can be run from a fresh checkout after
+installing the requirements above:
+
+```bash
+python -m pytest code/scripts/test_flash_math.py code/scripts/test_report.py
+(cd code && python -m pytest research/test_math.py research/test_analysis.py research/test_runner.py -k "not test_missing_damaged_and_rehashed and not test_failed_run_is_not_resumed_as_complete")
+```
+
+The `research` tests import `research.*`, so they are run from inside
+`code/`. The two deselected `test_runner.py` cases exercise `prepare`,
+which needs the internal `burn-lab` binary that is not in this repo yet;
+see [docs/reproduction.md](docs/reproduction.md) for details.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md) — delta-rule memory, decay gating,
