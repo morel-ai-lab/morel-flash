@@ -2,6 +2,8 @@
 
 [![License: MOL v1](https://img.shields.io/badge/license-MOL%20v1-blue.svg)](LICENSE) [![Python](https://img.shields.io/github/languages/top/morel-ai-lab/morel-flash?logo=python&logoColor=white)](code/) [![ROCm](https://img.shields.io/badge/ROCm-supported-red.svg?logo=amd&logoColor=white)](https://github.com/topics/rocm) [![Website](https://img.shields.io/badge/website-morel.run-brightgreen.svg)](https://morel.run) [![GitHub stars](https://img.shields.io/github/stars/morel-ai-lab/morel-flash?style=social)](https://github.com/morel-ai-lab/morel-flash/stargazers)
 
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+
 Open linear-time language model research by MoreL AI / 墨理AI.
 
 **Bind, don't attend.** MoreL Flash replaces full attention in half its layers
@@ -66,7 +68,10 @@ Configuration and checkpoint policy: [docs/training.md](docs/training.md).
 
 ```
 morel-flash/
-├── README.md                  # this file
+├── README.md                  # this file (English)
+├── README.ja.md               # Japanese
+├── README.zh-CN.md            # Simplified Chinese
+├── README.zh-TW.md            # Traditional Chinese
 ├── LICENSE                    # MoreL Open License v1 (MOL)
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
