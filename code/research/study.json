@@ -1,0 +1,5 @@
+{
+  "schema": 2, "phase": "study", "tokens": 122880,
+  "tasks": ["pair", "text"], "models": ["attn", "ssm", "morel", "sync", "bind"],
+  "sizes": [32, 64], "seeds": [42, 123, 2026]
+}

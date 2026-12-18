@@ -1,0 +1,5 @@
+{
+  "schema": 2, "phase": "explore", "tokens": 3072,
+  "tasks": ["pair"], "models": ["sync", "bind"],
+  "sizes": [32], "seeds": [17]
+}

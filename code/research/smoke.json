@@ -1,0 +1,5 @@
+{
+  "schema": 2, "phase": "smoke", "tokens": 768,
+  "tasks": ["pair", "text"], "models": ["attn", "ssm", "morel", "sync", "bind"],
+  "sizes": [32], "seeds": [17]
+}
