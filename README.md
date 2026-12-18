@@ -89,8 +89,16 @@ morel-flash/
 ```bash
 pip install -r code/requirements.txt
 python code/scripts/verify_math.py
-python code/research/runner.py --help
+(cd code && python -m research.runner --help)
 ```
+
+Note: the bake-off harness (`code/scripts/experiment.py`,
+`code/research/runner.py`) also needs our internal Rust `burn-lab`
+binary and corpus files, which are not part of this release yet — the
+commands above verify the math and show the runner interface, but a
+full bake-off re-run is not yet reproducible from this repo alone.
+See [docs/reproduction.md](docs/reproduction.md) for exactly what
+runs standalone today.
 
 Step-by-step instructions, expected outputs, and the bake-off runner's
 actions (`prepare` / `run` / `audit` / `status`) are documented in
